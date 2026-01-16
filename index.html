@@ -1,0 +1,130 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Bilt Points Calculator (Clone)</title>
+  <link rel="stylesheet" href="./styles.css" />
+</head>
+<body>
+  <div class="page">
+    <header class="header">
+      <div class="brand">
+        <div class="logo">BP</div>
+        <div>
+          <h1>Bilt Points Calculator</h1>
+          <p class="muted">A simple points & fees calculator (static site)</p>
+        </div>
+      </div>
+      <a class="chip" href="#how-it-works">How it works</a>
+    </header>
+
+    <main class="grid">
+      <section class="card">
+        <h2>Inputs</h2>
+
+        <div class="field">
+          <label for="cardType">Card Type</label>
+          <select id="cardType">
+            <option value="palladium">Palladium</option>
+            <option value="obsidian">Obsidian</option>
+            <option value="blue">Blue</option>
+            <option value="wf_autograph">WF Autograph</option>
+          </select>
+          <small class="hint" id="cardHint"></small>
+        </div>
+
+        <div class="field">
+          <label for="monthlySpend">Monthly Card Spending ($)</label>
+          <input id="monthlySpend" type="number" inputmode="decimal" min="0" step="1" value="3000" />
+        </div>
+
+        <div class="field">
+          <label for="rentAmount">Rent / Mortgage Amount ($)</label>
+          <input id="rentAmount" type="number" inputmode="decimal" min="0" step="1" value="2000" />
+        </div>
+
+        <div class="field">
+          <label>Rent Payment Option</label>
+          <div class="segmented">
+            <button id="rentMaxPoints" class="seg active" type="button">
+              Max Points (1 pt/$1 • 3% fee)
+            </button>
+            <button id="rentNoFee" class="seg" type="button">
+              No Transaction Fee (Bilt Cash unlock)
+            </button>
+          </div>
+          <small class="hint">
+            No Transaction Fee mode uses Bilt Cash: $3 → 100 points (i.e., $0.03 per point unlocked).
+          </small>
+        </div>
+
+        <div class="field">
+          <label for="extraBiltCash">Additional Bilt Cash (optional $)</label>
+          <input id="extraBiltCash" type="number" inputmode="decimal" min="0" step="1" value="0" />
+          <small class="hint">Used only in “No Transaction Fee” mode.</small>
+        </div>
+
+        <div class="field">
+          <label for="cpp">Point Value (¢ per point)</label>
+          <input id="cpp" type="number" inputmode="decimal" min="0" step="0.1" value="2.2" />
+          <small class="hint">You can change this assumption any time.</small>
+        </div>
+
+        <div class="actions">
+          <button id="resetBtn" class="btn secondary" type="button">Reset</button>
+          <button id="copyLinkBtn" class="btn" type="button">Copy shareable link</button>
+        </div>
+      </section>
+
+      <section class="card">
+        <h2>Results</h2>
+
+        <div class="stats">
+          <div class="stat">
+            <div class="stat-label">Spending Points</div>
+            <div class="stat-value" id="spendPoints">—</div>
+          </div>
+
+          <div class="stat">
+            <div class="stat-label">Rent Points</div>
+            <div class="stat-value" id="rentPoints">—</div>
+          </div>
+
+          <div class="stat">
+            <div class="stat-label">Fee You Pay</div>
+            <div class="stat-value" id="feeYouPay">—</div>
+            <div class="stat-sub" id="feeExplain"></div>
+          </div>
+
+          <div class="stat">
+            <div class="stat-label">Total Points</div>
+            <div class="stat-value" id="totalPoints">—</div>
+          </div>
+
+          <div class="stat highlight">
+            <div class="stat-label">Net Value</div>
+            <div class="stat-value" id="netValue">—</div>
+            <div class="stat-sub" id="netExplain"></div>
+          </div>
+        </div>
+
+        <div class="divider"></div>
+
+        <h3 id="how-it-works">How it works</h3>
+        <ul class="list" id="howList"></ul>
+
+        <p class="muted tiny">
+          Note: This is a clone-style demo. Update the rules in <code>app.js</code> to match any exact source.
+        </p>
+      </section>
+    </main>
+
+    <footer class="footer">
+      <span class="muted tiny">Built with static HTML/CSS/JS • Hosted on GitHub Pages</span>
+    </footer>
+  </div>
+
+  <script src="./app.js"></script>
+</body>
+</html>
